@@ -32,7 +32,12 @@
             <button class="menu-btn" id="settings-btn" aria-label="Ajustes">⚙️</button>
             <button class="menu-btn" id="back-btn" aria-label="Volver al menú" hidden>⬅</button>
             <!-- En el inicio muestra la fecha; dentro de una herramienta, su nombre -->
-            <h1 class="section-title" id="section-title"></h1>
+            <h1 class="header-pill section-title" id="section-title"></h1>
+            <!-- Hora y batería (la app instalada se abre en pantalla completa, sin barra de estado) -->
+            <div class="header-pill status-pill" aria-live="off">
+                <span id="status-time"></span>
+                <span class="status-battery" id="status-battery" hidden></span>
+            </div>
         </header>
 
         <main class="character-section">
@@ -74,6 +79,7 @@
     <script src="js/data/backup.js"></script>
     <script src="js/settings.js"></script>
     <script src="js/companion.js"></script>
+    <script src="js/device-status.js"></script>
 
     <script src="js/apps/notes.js"></script>
     <script src="js/apps/todo.js"></script>

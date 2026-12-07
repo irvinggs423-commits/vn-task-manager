@@ -11,7 +11,7 @@
 // Si agregas archivos nuevos, añádelos a APP_FILES y sube CACHE_VERSION.
 // =============================================================
 
-const CACHE_VERSION = 'v4';
+const CACHE_VERSION = 'v5';
 const CACHE_NAME = `vn-task-manager-${CACHE_VERSION}`;
 
 const APP_FILES = [
@@ -34,6 +34,7 @@ const APP_FILES = [
     './js/data/backup.js',
     './js/settings.js',
     './js/companion.js',
+    './js/device-status.js',
     './js/apps/notes.js',
     './js/apps/todo.js',
     './js/apps/calendar.js',

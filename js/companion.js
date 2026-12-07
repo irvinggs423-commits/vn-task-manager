@@ -129,6 +129,25 @@ const PHRASES = {
     backupRestored: [
         '¡Listo! Recuperé todos tus datos del respaldo.',
     ],
+    // ---------- Batería ----------
+    batteryLow: [
+        (percent) => `Tu teléfono tiene ${percent}% de batería. ¡Conéctalo antes de que se apague!`,
+        (percent) => `Ojo: solo queda ${percent}% de batería. ¿Tienes el cargador cerca?`,
+        (percent) => `La batería está en ${percent}%... no quiero desaparecer, ¡conéctame pronto!`,
+    ],
+    batteryCritical: [
+        (percent) => `¡Solo ${percent}% de batería! Conéctalo ya o nos quedaremos a oscuras.`,
+        (percent) => `¡${percent}%! Esto es una emergencia: ¡el cargador, rápido!`,
+    ],
+    batteryWelcomeNote: [
+        (percent) => `Por cierto, tu batería está en ${percent}%; no olvides cargarla.`,
+        (percent) => `Ah, y tu teléfono tiene ${percent}% de batería. ¡Conéctalo cuando puedas!`,
+    ],
+    batteryCharging: [
+        '¡Gracias por conectar el cargador! Ya me siento con más energía.',
+        '¡Cargando! Así seguimos trabajando sin preocupaciones.',
+    ],
+
     appInstalled: [
         '¡Ya estoy en tu pantalla de inicio! Ahí te espero.',
         '¡App instalada! Ahora puedes abrirme cuando quieras, incluso sin internet.',
@@ -181,7 +200,9 @@ const Companion = {
         const greeting = this.pick(greetingKeys[this.timeOfDay()]);
         const question = this.pick(this.isLateNight() ? 'askHelpLateNight' : 'askHelp');
 
-        return `${greeting} ${this.dailySummary()} ${question}`;
+        const batteryNote = DeviceStatus.isLow() ? this.pick('batteryWelcomeNote', DeviceStatus.percent()) : '';
+
+        return [greeting, this.dailySummary(), batteryNote, question].filter(Boolean).join(' ');
     },
 
     /** Al volver al menú principal. */
@@ -292,6 +313,15 @@ const Companion = {
 
     backupRestored() {
         return this.pick('backupRestored');
+    },
+
+    /** Aviso de batería baja (más urgente con 5% o menos). */
+    batteryLow(percent) {
+        return this.pick(percent <= 5 ? 'batteryCritical' : 'batteryLow', percent);
+    },
+
+    batteryCharging() {
+        return this.pick('batteryCharging');
     },
 
     appInstalled() {

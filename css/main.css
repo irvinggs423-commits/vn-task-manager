@@ -105,21 +105,45 @@ header {
     transform: scale(1.06);
 }
 
-/* Fecha (en el inicio) o nombre de la herramienta, en una "píldora" legible sobre cualquier fondo */
-.section-title {
-    min-width: 0;
-    padding: 8px 16px;
-    font-size: 16px;
+/* "Píldoras" del encabezado: legibles sobre cualquier fondo */
+.header-pill {
+    padding: 8px 14px;
+    font-size: 15px;
     font-weight: bold;
-    color: #310b3b;
+    color: var(--purple-dark);
     background: rgba(255, 255, 255, 0.75);
     border-radius: 999px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
     -webkit-backdrop-filter: blur(6px);
     backdrop-filter: blur(6px);
     white-space: nowrap;
+}
+
+/* Fecha (en el inicio) o nombre de la herramienta: se recorta con "…" si no cabe */
+.section-title {
+    min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
+}
+
+/* Hora y batería, alineadas a la derecha */
+.status-pill {
+    flex-shrink: 0;
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-variant-numeric: tabular-nums;
+}
+
+.status-battery::before {
+    content: '·';
+    margin-right: 6px;
+    color: var(--text-muted);
+}
+
+.status-battery--low {
+    color: #c62828;
 }
 
 /* === ÁREA DE CONTENIDO === */

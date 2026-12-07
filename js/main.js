@@ -39,9 +39,9 @@ const ui = {
 let activeApp = null;
 
 // === ENCABEZADO ===
-/** En el inicio, el encabezado muestra la fecha: "Domingo, 6 de diciembre". */
+/** En el inicio, el encabezado muestra la fecha: "Lunes, 7 dic" (corta, para que quepan la hora y la batería). */
 function showHomeTitle() {
-    const today = new Date().toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' });
+    const today = new Date().toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'short' });
     ui.sectionTitle.textContent = capitalize(today);
 }
 
@@ -99,7 +99,8 @@ function closeApp() {
 ui.startScreen.addEventListener('click', () => {
     Sound.unlock();
     ui.startScreen.hidden = true;
-    showMainMenu(Companion.welcome()); // saludo según la hora + resumen del día
+    showMainMenu(Companion.welcome()); // saludo según la hora + resumen del día (+ batería baja)
+    DeviceStatus.canSpeak = true;      // desde ahora, Eileen puede avisar si la batería baja
 });
 
 ui.optionsMenu.addEventListener('click', (event) => {
@@ -114,6 +115,7 @@ ui.settingsButton.addEventListener('click', () => openApp('settings'));
 // === INICIO ===
 Pwa.init();
 Dialogue.init(ui.dialogueText, ui.dialogueBox);
+DeviceStatus.init(document.getElementById('status-time'), document.getElementById('status-battery'));
 ActivityLog.migrateLegacyPomodoroCount();
 Settings.load();
 Settings.apply();
