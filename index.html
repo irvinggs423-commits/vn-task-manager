@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>VN Task Manager</title>
+
+    <!-- App instalable (PWA) -->
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#d81b60">
+    <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+    <!-- iPhone / iPad -->
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="VN Tasks">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/apps.css">
+</head>
+<body>
+
+    <div id="app-container">
+        <div id="start-screen">Toca la pantalla para iniciar</div>
+
+        <header>
+            <button class="menu-btn" id="settings-btn" aria-label="Ajustes">⚙️</button>
+            <button class="menu-btn" id="back-btn" aria-label="Volver al menú" hidden>⬅</button>
+            <h1 class="section-title" id="section-title">Inicio</h1>
+        </header>
+
+        <main class="character-section">
+            <div class="character-sprite"></div>
+            <!-- Aquí se dibuja la herramienta abierta (notas, calendario o tareas) -->
+            <section class="app-panel" id="app-panel" hidden></section>
+        </main>
+
+        <footer class="dialogue-box">
+            <div class="dialogue-text" id="dialogue-text"></div>
+
+            <div class="options-menu" id="options-menu" hidden>
+                <button class="vn-button" data-app="notes">📝 Bloc de notas</button>
+                <button class="vn-button" data-app="calendar">📅 Calendario</button>
+                <button class="vn-button" data-app="todo">✅ To-Do List</button>
+                <button class="vn-button" data-app="pomodoro">
+                    ⏱️ Pomodoro
+                    <!-- Muestra el tiempo restante cuando el temporizador está corriendo -->
+                    <span class="vn-button__badge" id="pomodoro-badge"></span>
+                </button>
+                <button class="vn-button" data-app="habits">🔁 Hábitos</button>
+                <button class="vn-button" data-app="stats">📊 Estadísticas</button>
+            </div>
+        </footer>
+    </div>
+
+    <!-- El orden importa: utilidades → datos → personaje → herramientas → main.js -->
+    <script src="js/utils.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/sound.js"></script>
+    <script src="js/dialogue.js"></script>
+    <script src="js/pwa.js"></script>
+
+    <script src="js/data/activity-log.js"></script>
+    <script src="js/data/tasks.js"></script>
+    <script src="js/data/events.js"></script>
+    <script src="js/data/habits.js"></script>
+    <script src="js/data/backup.js"></script>
+    <script src="js/settings.js"></script>
+    <script src="js/companion.js"></script>
+
+    <script src="js/apps/notes.js"></script>
+    <script src="js/apps/todo.js"></script>
+    <script src="js/apps/calendar.js"></script>
+    <script src="js/apps/pomodoro.js"></script>
+    <script src="js/apps/habits.js"></script>
+    <script src="js/apps/stats.js"></script>
+    <script src="js/apps/settings.js"></script>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

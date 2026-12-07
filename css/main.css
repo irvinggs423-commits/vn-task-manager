@@ -1,0 +1,199 @@
+/* =============================================================
+   ESTILOS PRINCIPALES
+   Pantalla de inicio, encabezado, personaje y caja de diálogo.
+   Los estilos de las herramientas están en apps.css.
+   ============================================================= */
+
+/* === RESET BÁSICO === */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #222;
+    display: flex;
+    justify-content: center;
+    height: 100vh;  /* Respaldo para navegadores antiguos */
+    height: 100dvh; /* Altura real visible en celulares */
+    overflow: hidden;
+}
+
+/* === CONTENEDOR PRINCIPAL === */
+#app-container {
+    width: 100%;
+    max-width: 450px;
+    height: 100%;
+
+    /* Fondo predeterminado; el elegido en Ajustes lo reemplaza (ver js/settings.js) */
+    background-image: url('../assets/Background/FREE_BG_2.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+/* === PANTALLA DE INICIO === */
+#start-screen {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* === CABECERA === */
+header {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    /* En la app instalada, deja espacio para el notch y la barra de estado del celular */
+    padding-top: calc(20px + env(safe-area-inset-top, 0px));
+    z-index: 10;
+}
+
+.menu-btn {
+    width: 45px;
+    height: 45px;
+    border: 2px solid #8e24aa;
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: inherit;
+    font-size: 24px;
+    color: #8e24aa;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.section-title {
+    margin-left: 20px;
+    color: #d81b60;
+    font-size: 22px;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+/* === ÁREA DEL PERSONAJE === */
+.character-section {
+    flex-grow: 1;
+    min-height: 0; /* Permite que el panel de herramientas haga scroll */
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    position: relative;
+    z-index: 1;
+}
+
+.character-sprite {
+    width: 280px;
+    height: 400px;
+    background-image: url('../assets/Char/Eileen_Sprite_Template.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: bottom center;
+    margin-bottom: -5px;
+}
+
+/* === CAJA DE DIÁLOGO === */
+.dialogue-box {
+    /* Crece hacia arriba según el texto (por ejemplo, el resumen del día) */
+    min-height: 220px;
+    max-height: 65%;
+    width: 100%;
+
+    /* Caja predeterminada; la elegida en Ajustes la reemplaza (ver js/settings.js) */
+    background-image: url('../assets/Nature-themed Dialogue Boxes by ppppantsu/02 - Blooming.png');
+    background-size: cover;
+    background-position: bottom; /* Evita los píxeles transparentes de la imagen */
+    background-repeat: no-repeat;
+
+    margin-top: auto; /* Empuja la caja hasta el borde inferior */
+    padding: 25px;
+    /* Deja espacio para la barra de gestos del celular */
+    padding-bottom: calc(25px + env(safe-area-inset-bottom, 0px));
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 -10px 20px rgba(0, 0, 0, 0.2);
+
+    position: relative;
+    z-index: 10;
+    border-radius: 20px 20px 0 0;
+}
+
+.dialogue-text {
+    font-size: 18px;
+    line-height: 1.5;
+    margin-bottom: 15px;
+    flex: 1 1 auto;
+    min-height: 4.5em; /* Siempre hay espacio para al menos 3 líneas (3 × line-height 1.5) */
+    overflow-y: auto;  /* Si el mensaje es más largo, se puede desplazar */
+
+    color: #310b3b;
+    font-weight: 600;
+
+    text-shadow:
+        -1px -1px 2px rgba(255, 255, 255, 0.9),
+         1px -1px 2px rgba(255, 255, 255, 0.9),
+        -1px  1px 2px rgba(255, 255, 255, 0.9),
+         1px  1px 2px rgba(255, 255, 255, 0.9);
+}
+
+/* === MENÚ DE OPCIONES === */
+/* Cuadrícula de 2 columnas: cada 2 herramientas nuevas solo agregan 1 fila,
+   así el texto del diálogo sigue teniendo espacio. */
+.options-menu {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    flex-shrink: 0; /* El menú no se aplasta; el texto es el que se desplaza si falta espacio */
+}
+
+.vn-button {
+    display: flex;
+    flex-wrap: wrap; /* En pantallas angostas, el tiempo del Pomodoro baja a otra línea */
+    align-items: center;
+    gap: 2px 6px;
+    min-width: 0;
+    background: rgba(255, 255, 255, 0.85); /* Bloquea el patrón de flores para que se lea bien */
+    border: 2px solid #f48fb1;
+    color: #310b3b;
+    font-family: inherit;
+    font-weight: bold;
+    font-size: 15px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.vn-button__badge {
+    font-size: 13px;
+    color: #d81b60;
+    font-variant-numeric: tabular-nums;
+}
+
+.vn-button:hover,
+.vn-button:active {
+    background: #ffffff;
+    border-color: #d81b60;
+    transform: scale(1.03);
+}

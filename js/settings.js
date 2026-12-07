@@ -1,0 +1,92 @@
+// =============================================================
+// AJUSTES
+// Guarda las preferencias del usuario y las aplica a la página:
+// caja de diálogo, fondo, volumen y velocidad del texto.
+//
+// Para agregar una caja de diálogo o un fondo nuevo, basta con
+// añadirlo a la lista correspondiente: el menú de ajustes lo
+// mostrará automáticamente.
+// =============================================================
+
+const Settings = {
+    storageKey: 'vn-task-manager.settings',
+
+    dialogueBoxes: {
+        motherNature: { label: 'Naturaleza',   image: 'assets/Nature-themed Dialogue Boxes by ppppantsu/01 - Mother Nature.png' },
+        blooming:     { label: 'Floreciente',  image: 'assets/Nature-themed Dialogue Boxes by ppppantsu/02 - Blooming.png' },
+        victorian:    { label: 'Victoriano',   image: 'assets/Nature-themed Dialogue Boxes by ppppantsu/03 - Victorian.png' },
+        summerFall:   { label: 'Verano-Otoño', image: 'assets/Nature-themed Dialogue Boxes by ppppantsu/04 - Summer-Fall.png' },
+        winter:       { label: 'Invierno',     image: 'assets/Nature-themed Dialogue Boxes by ppppantsu/05 - Winter.png' },
+    },
+
+    backgrounds: {
+        auto:      { label: 'Según la hora',      image: null }, // se resuelve en resolveBackground()
+        bedroom:   { label: 'Habitación',         image: 'assets/Background/FREE_BG_2.png' },
+        classroom: { label: 'Salón al atardecer', image: 'assets/Background/Classroom_05_evening.jpg' },
+    },
+    dayStartHour: 7,    // en modo "Según la hora": de 7:00 a 16:59 → habitación
+    eveningStartHour: 17, // de 17:00 en adelante (y de madrugada) → salón al atardecer
+
+    textSpeeds: {
+        slow:    { label: 'Lenta',       ms: 60 },
+        normal:  { label: 'Normal',      ms: 40 },
+        fast:    { label: 'Rápida',      ms: 20 },
+        instant: { label: 'Instantánea', ms: 0 },
+    },
+
+    defaults: {
+        dialogueBox: 'blooming',
+        background: 'bedroom',
+        textSpeed: 'normal',
+        volume: 1, // de 0 (silencio) a 1 (máximo)
+    },
+
+    values: {},
+
+    // ---------- Leer y guardar ----------
+
+    load() {
+        this.values = { ...this.defaults, ...Store.load(this.storageKey, {}) };
+    },
+
+    get(key) {
+        return this.values[key];
+    },
+
+    set(key, value) {
+        this.values[key] = value;
+        Store.save(this.storageKey, this.values);
+        this.apply();
+    },
+
+    // ---------- Aplicar a la página ----------
+
+    /** Devuelve el fondo que se debe mostrar ahora (resuelve el modo "Según la hora"). */
+    resolveBackground() {
+        const chosen = this.values.background;
+
+        if (chosen === 'auto') {
+            const hour = new Date().getHours();
+            const isDaytime = hour >= this.dayStartHour && hour < this.eveningStartHour;
+            return isDaytime ? 'bedroom' : 'classroom';
+        }
+        return this.backgrounds[chosen] ? chosen : this.defaults.background;
+    },
+
+    apply() {
+        // Si un valor guardado ya no existe (por ejemplo, de un respaldo viejo), se usa el predeterminado
+        const box = this.dialogueBoxes[this.values.dialogueBox] || this.dialogueBoxes[this.defaults.dialogueBox];
+        const background = this.backgrounds[this.resolveBackground()];
+        const speed = this.textSpeeds[this.values.textSpeed] || this.textSpeeds[this.defaults.textSpeed];
+
+        document.querySelector('.dialogue-box').style.backgroundImage = this.cssUrl(box.image);
+        document.getElementById('app-container').style.backgroundImage = this.cssUrl(background.image);
+        Sound.volume = Number(this.values.volume);
+        Dialogue.speed = speed.ms;
+    },
+
+    /** Convierte una ruta en url("...") para CSS (codifica los espacios del nombre). */
+    cssUrl(path) {
+        return `url("${encodeURI(path)}")`;
+    },
+};
