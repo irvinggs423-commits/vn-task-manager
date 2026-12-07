@@ -42,9 +42,14 @@ const Pwa = {
         return location.protocol === 'file:';
     },
 
-    /** ¿Se está usando la app ya instalada (pantalla completa, sin barra del navegador)? */
+    /**
+     * ¿Se está usando la app ya instalada?
+     * En Android se abre en pantalla completa ("fullscreen"); en iPhone, como "standalone"
+     * (Safari no permite pantalla completa).
+     */
     isInstalled() {
-        return window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+        const installedModes = ['(display-mode: fullscreen)', '(display-mode: standalone)'];
+        return installedModes.some(mode => window.matchMedia(mode).matches) || navigator.standalone === true;
     },
 
     canInstall() {

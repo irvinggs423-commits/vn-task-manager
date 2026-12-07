@@ -11,7 +11,7 @@
 // Si agregas archivos nuevos, añádelos a APP_FILES y sube CACHE_VERSION.
 // =============================================================
 
-const CACHE_VERSION = 'v3';
+const CACHE_VERSION = 'v4';
 const CACHE_NAME = `vn-task-manager-${CACHE_VERSION}`;
 
 const APP_FILES = [
