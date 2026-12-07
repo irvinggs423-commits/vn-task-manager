@@ -11,7 +11,7 @@
 // Si agregas archivos nuevos, añádelos a APP_FILES y sube CACHE_VERSION.
 // =============================================================
 
-const CACHE_VERSION = 'v1';
+const CACHE_VERSION = 'v2';
 const CACHE_NAME = `vn-task-manager-${CACHE_VERSION}`;
 
 const APP_FILES = [
@@ -41,13 +41,14 @@ const APP_FILES = [
     './js/apps/habits.js',
     './js/apps/stats.js',
     './js/apps/settings.js',
+    './js/apps/credits.js',
     './js/main.js',
 
     './assets/icons/icon-192.png',
     './assets/icons/icon-512.png',
     './assets/icons/apple-touch-icon.png',
     './assets/Char/Eileen_Sprite_Template.png',
-    './assets/Background/FREE_BG_2.png',
+    './assets/Background/FREE_BG_2.jpg',
     './assets/Background/Classroom_05_evening.jpg',
     './assets/Nature-themed Dialogue Boxes by ppppantsu/01 - Mother Nature.png',
     './assets/Nature-themed Dialogue Boxes by ppppantsu/02 - Blooming.png',

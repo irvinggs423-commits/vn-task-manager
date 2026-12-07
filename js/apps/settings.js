@@ -82,7 +82,17 @@ const SettingsApp = {
                 this.renderBackgroundSection(),
                 this.renderSoundSection(),
                 this.renderTextSpeedSection(),
-                this.renderBackupSection()
+                this.renderBackupSection(),
+                this.renderCreditsSection()
+            )
+        );
+    },
+
+    renderCreditsSection() {
+        return this.renderSection('Créditos',
+            h('p', { className: 'settings__hint' }, 'Autores y licencias de los fondos, cajas de diálogo y personaje.'),
+            h('div', { className: 'settings__buttons' },
+                h('button', { className: 'app-button', onClick: () => openApp('credits') }, '📜 Ver créditos')
             )
         );
     },

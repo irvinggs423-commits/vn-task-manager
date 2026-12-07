@@ -21,7 +21,7 @@ const Settings = {
 
     backgrounds: {
         auto:      { label: 'Según la hora',      image: null }, // se resuelve en resolveBackground()
-        bedroom:   { label: 'Habitación',         image: 'assets/Background/FREE_BG_2.png' },
+        bedroom:   { label: 'Habitación',         image: 'assets/Background/FREE_BG_2.jpg' },
         classroom: { label: 'Salón al atardecer', image: 'assets/Background/Classroom_05_evening.jpg' },
     },
     dayStartHour: 7,    // en modo "Según la hora": de 7:00 a 16:59 → habitación

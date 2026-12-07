@@ -787,6 +787,70 @@
     border-radius: 4px;
 }
 
+/* === CRÉDITOS === */
+.credits__section + .credits__section {
+    margin-top: 18px;
+}
+
+.credits__list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.credit-card {
+    padding: 10px 12px;
+    background: white;
+    border: 1px solid var(--pink-soft);
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+}
+
+.credit-card__name {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+/* Filas "Autor / Fuente / Licencia" en dos columnas */
+.credit-card__details {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2px 10px;
+    font-size: 13px;
+}
+
+.credit-card__details dt {
+    color: var(--text-muted);
+}
+
+.credit-card__details a {
+    color: var(--pink-strong);
+    font-weight: bold;
+}
+
+.credit-card__missing {
+    font-style: italic;
+    color: var(--text-muted);
+}
+
+.credit-card__notes {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.credits__footer {
+    margin-top: 18px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.credits__footer a {
+    color: var(--pink-strong);
+}
+
 /* === AJUSTES === */
 .settings__section + .settings__section {
     margin-top: 18px;

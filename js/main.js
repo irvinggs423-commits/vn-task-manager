@@ -18,6 +18,7 @@ const APPS = {
     habits: HabitsApp,
     stats: StatsApp,
     settings: SettingsApp, // no está en el menú: se abre con el botón ⚙️
+    credits: CreditsApp,   // se abre desde Ajustes
 };
 
 // Cada cuánto se revisa la hora para el fondo "Según la hora"
@@ -51,6 +52,8 @@ function openApp(appId) {
     if (!app) return;
 
     Sound.select();
+    // Si se abre una herramienta desde otra (por ejemplo, Créditos desde Ajustes), se cierra la anterior
+    if (activeApp && activeApp.unmount) activeApp.unmount();
     activeApp = app;
 
     // Primero el diálogo: si interrumpe otro mensaje, este podría volver a mostrar el menú.
