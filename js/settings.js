@@ -11,14 +11,36 @@
 const Settings = {
     storageKey: 'vn-task-manager.settings',
 
-    // Cada caja usa una textura que se repite (generada con tools/make-dialogue-textures.ps1
-    // a partir de los diseños de ppppantsu) y un color sólido de fondo con su tono promedio.
+    // Cada caja define:
+    //   texture → textura que se repite (generada con tools/make-dialogue-textures.ps1
+    //             a partir de los diseños de ppppantsu)
+    //   color   → color sólido de fondo con el tono promedio de la textura
+    //   accent  → colores de acento de toda la app con esa caja:
+    //             main  = placa del nombre, botones principales y barra de estado del teléfono
+    //                     (oscuro, para que el texto blanco se lea bien)
+    //             light = bordes
+    //             soft  = fondos suaves
     dialogueBoxes: {
-        motherNature: { label: 'Naturaleza',   texture: 'assets/dialogue-textures/motherNature.png', color: '#a5dc8c' },
-        blooming:     { label: 'Floreciente',  texture: 'assets/dialogue-textures/blooming.png',     color: '#ffc1d2' },
-        victorian:    { label: 'Victoriano',   texture: 'assets/dialogue-textures/victorian.png',    color: '#c2a9b0' },
-        summerFall:   { label: 'Verano-Otoño', texture: 'assets/dialogue-textures/summerFall.png',   color: '#ffe1c1' },
-        winter:       { label: 'Invierno',     texture: 'assets/dialogue-textures/winter.png',       color: '#b7e0fa' },
+        motherNature: {
+            label: 'Naturaleza', texture: 'assets/dialogue-textures/motherNature.png', color: '#a5dc8c',
+            accent: { main: '#2e7d32', light: '#81c784', soft: '#e8f5e9' },
+        },
+        blooming: {
+            label: 'Floreciente', texture: 'assets/dialogue-textures/blooming.png', color: '#ffc1d2',
+            accent: { main: '#d81b60', light: '#f48fb1', soft: '#fce4ec' },
+        },
+        victorian: {
+            label: 'Victoriano', texture: 'assets/dialogue-textures/victorian.png', color: '#c2a9b0',
+            accent: { main: '#7b4a5e', light: '#b58fa0', soft: '#f3e8ed' },
+        },
+        summerFall: {
+            label: 'Verano-Otoño', texture: 'assets/dialogue-textures/summerFall.png', color: '#ffe1c1',
+            accent: { main: '#bf360c', light: '#ffab76', soft: '#fff3e0' },
+        },
+        winter: {
+            label: 'Invierno', texture: 'assets/dialogue-textures/winter.png', color: '#b7e0fa',
+            accent: { main: '#1565c0', light: '#90caf9', soft: '#e3f2fd' },
+        },
     },
 
     backgrounds: {
@@ -84,9 +106,21 @@ const Settings = {
         const dialogueBox = document.querySelector('.dialogue-box');
         dialogueBox.style.backgroundImage = this.cssUrl(box.texture);
         dialogueBox.style.backgroundColor = box.color;
+        this.applyAccent(box.accent);
         document.getElementById('app-container').style.backgroundImage = this.cssUrl(background.image);
         Sound.volume = Number(this.values.volume);
         Dialogue.speed = speed.ms;
+    },
+
+    /** Cambia los colores de acento de toda la app y el color de la barra de estado del teléfono. */
+    applyAccent(accent) {
+        const root = document.documentElement.style;
+        root.setProperty('--accent', accent.main);
+        root.setProperty('--accent-light', accent.light);
+        root.setProperty('--accent-soft', accent.soft);
+
+        const themeColor = document.querySelector('meta[name="theme-color"]');
+        if (themeColor) themeColor.setAttribute('content', accent.main);
     },
 
     /** Convierte una ruta en url("...") para CSS (codifica los espacios del nombre). */
