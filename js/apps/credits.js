@@ -39,7 +39,7 @@ const CREDITS = [
                 name: 'Nature-themed Dialogue Boxes (Naturaleza, Floreciente, Victoriano, Verano-Otoño, Invierno)',
                 author: 'ppppantsu',
                 source: { label: 'ppppantsu: Dialogue Boxes', url: 'https://ppppantsu.blogspot.com/p/dialogue-boxes.html' },
-                notes: null,
+                notes: 'La app usa texturas generadas a partir del patrón central de cada diseño.',
             },
         ],
     },

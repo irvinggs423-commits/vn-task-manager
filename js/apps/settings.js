@@ -105,7 +105,7 @@ const SettingsApp = {
     },
 
     /** Tarjeta con vista previa de una imagen (para cajas de diálogo y fondos). */
-    renderChoiceCard({ label, image, isSelected, onClick, variant }) {
+    renderChoiceCard({ label, image, color, isSelected, onClick, variant }) {
         const card = h('button', {
             className: `choice-card choice-card--${variant}${isSelected ? ' choice-card--selected' : ''}`,
             'aria-pressed': String(isSelected),
@@ -114,6 +114,7 @@ const SettingsApp = {
             h('span', { className: 'choice-card__label' }, label)
         );
         if (image) card.style.backgroundImage = Settings.cssUrl(image);
+        if (color) card.style.backgroundColor = color;
         return card;
     },
 
@@ -148,7 +149,8 @@ const SettingsApp = {
         const current = Settings.get('dialogueBox');
         const cards = Object.entries(Settings.dialogueBoxes).map(([key, box]) => this.renderChoiceCard({
             label: box.label,
-            image: box.image,
+            image: box.texture,
+            color: box.color,
             isSelected: key === current,
             onClick: () => this.choose('dialogueBox', key),
             variant: 'box',

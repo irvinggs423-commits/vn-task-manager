@@ -11,7 +11,7 @@
 // Si agregas archivos nuevos, añádelos a APP_FILES y sube CACHE_VERSION.
 // =============================================================
 
-const CACHE_VERSION = 'v2';
+const CACHE_VERSION = 'v3';
 const CACHE_NAME = `vn-task-manager-${CACHE_VERSION}`;
 
 const APP_FILES = [
@@ -50,11 +50,11 @@ const APP_FILES = [
     './assets/Char/Eileen_Sprite_Template.png',
     './assets/Background/FREE_BG_2.jpg',
     './assets/Background/Classroom_05_evening.jpg',
-    './assets/Nature-themed Dialogue Boxes by ppppantsu/01 - Mother Nature.png',
-    './assets/Nature-themed Dialogue Boxes by ppppantsu/02 - Blooming.png',
-    './assets/Nature-themed Dialogue Boxes by ppppantsu/03 - Victorian.png',
-    './assets/Nature-themed Dialogue Boxes by ppppantsu/04 - Summer-Fall.png',
-    './assets/Nature-themed Dialogue Boxes by ppppantsu/05 - Winter.png',
+    './assets/dialogue-textures/motherNature.png',
+    './assets/dialogue-textures/blooming.png',
+    './assets/dialogue-textures/victorian.png',
+    './assets/dialogue-textures/summerFall.png',
+    './assets/dialogue-textures/winter.png',
 ];
 
 // Al instalarse: guarda todos los archivos de la app

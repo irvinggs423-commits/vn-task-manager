@@ -11,12 +11,14 @@
 const Settings = {
     storageKey: 'vn-task-manager.settings',
 
+    // Cada caja usa una textura que se repite (generada con tools/make-dialogue-textures.ps1
+    // a partir de los diseños de ppppantsu) y un color sólido de fondo con su tono promedio.
     dialogueBoxes: {
-        motherNature: { label: 'Naturaleza',   image: 'assets/Nature-themed Dialogue Boxes by ppppantsu/01 - Mother Nature.png' },
-        blooming:     { label: 'Floreciente',  image: 'assets/Nature-themed Dialogue Boxes by ppppantsu/02 - Blooming.png' },
-        victorian:    { label: 'Victoriano',   image: 'assets/Nature-themed Dialogue Boxes by ppppantsu/03 - Victorian.png' },
-        summerFall:   { label: 'Verano-Otoño', image: 'assets/Nature-themed Dialogue Boxes by ppppantsu/04 - Summer-Fall.png' },
-        winter:       { label: 'Invierno',     image: 'assets/Nature-themed Dialogue Boxes by ppppantsu/05 - Winter.png' },
+        motherNature: { label: 'Naturaleza',   texture: 'assets/dialogue-textures/motherNature.png', color: '#a5dc8c' },
+        blooming:     { label: 'Floreciente',  texture: 'assets/dialogue-textures/blooming.png',     color: '#ffc1d2' },
+        victorian:    { label: 'Victoriano',   texture: 'assets/dialogue-textures/victorian.png',    color: '#c2a9b0' },
+        summerFall:   { label: 'Verano-Otoño', texture: 'assets/dialogue-textures/summerFall.png',   color: '#ffe1c1' },
+        winter:       { label: 'Invierno',     texture: 'assets/dialogue-textures/winter.png',       color: '#b7e0fa' },
     },
 
     backgrounds: {
@@ -79,7 +81,9 @@ const Settings = {
         const background = this.backgrounds[this.resolveBackground()];
         const speed = this.textSpeeds[this.values.textSpeed] || this.textSpeeds[this.defaults.textSpeed];
 
-        document.querySelector('.dialogue-box').style.backgroundImage = this.cssUrl(box.image);
+        const dialogueBox = document.querySelector('.dialogue-box');
+        dialogueBox.style.backgroundImage = this.cssUrl(box.texture);
+        dialogueBox.style.backgroundColor = box.color;
         document.getElementById('app-container').style.backgroundImage = this.cssUrl(background.image);
         Sound.volume = Number(this.values.volume);
         Dialogue.speed = speed.ms;

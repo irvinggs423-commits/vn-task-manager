@@ -23,6 +23,7 @@
     height: auto;
     min-height: 0;
     padding: 18px 22px;
+    padding-top: 24px; /* Espacio para la placa con el nombre */
     padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
 }
 

@@ -22,19 +22,24 @@
     <div id="app-container">
         <div id="start-screen">Toca la pantalla para iniciar</div>
 
+        <!-- El personaje está anclado al fondo de la pantalla: la caja de diálogo le tapa las piernas -->
+        <div class="character-sprite" aria-hidden="true"></div>
+
         <header>
             <button class="menu-btn" id="settings-btn" aria-label="Ajustes">⚙️</button>
             <button class="menu-btn" id="back-btn" aria-label="Volver al menú" hidden>⬅</button>
-            <h1 class="section-title" id="section-title">Inicio</h1>
+            <!-- En el inicio muestra la fecha; dentro de una herramienta, su nombre -->
+            <h1 class="section-title" id="section-title"></h1>
         </header>
 
         <main class="character-section">
-            <div class="character-sprite"></div>
-            <!-- Aquí se dibuja la herramienta abierta (notas, calendario o tareas) -->
+            <!-- Aquí se dibuja la herramienta abierta (notas, calendario, tareas...) -->
             <section class="app-panel" id="app-panel" hidden></section>
         </main>
 
         <footer class="dialogue-box">
+            <!-- Placa con el nombre de quien habla, como en las novelas visuales -->
+            <div class="speaker-name">Eileen</div>
             <div class="dialogue-text" id="dialogue-text"></div>
 
             <div class="options-menu" id="options-menu" hidden>

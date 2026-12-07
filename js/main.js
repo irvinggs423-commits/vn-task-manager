@@ -21,8 +21,8 @@ const APPS = {
     credits: CreditsApp,   // se abre desde Ajustes
 };
 
-// Cada cuánto se revisa la hora para el fondo "Según la hora"
-const BACKGROUND_CHECK_MS = 5 * 60 * 1000;
+// Cada cuánto se revisa la hora (fondo "Según la hora" y fecha del encabezado)
+const CLOCK_CHECK_MS = 5 * 60 * 1000;
 
 const ui = {
     container: document.getElementById('app-container'),
@@ -37,6 +37,13 @@ const ui = {
 };
 
 let activeApp = null;
+
+// === ENCABEZADO ===
+/** En el inicio, el encabezado muestra la fecha: "Domingo, 6 de diciembre". */
+function showHomeTitle() {
+    const today = new Date().toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' });
+    ui.sectionTitle.textContent = capitalize(today);
+}
 
 // === MENÚ PRINCIPAL ===
 function showMainMenu(message) {
@@ -81,7 +88,7 @@ function closeApp() {
     ui.appPanel.replaceChildren();
     ui.appPanel.hidden = true;
     ui.container.classList.remove('app-open');
-    ui.sectionTitle.textContent = 'Inicio';
+    showHomeTitle();
     ui.backButton.hidden = true;
     ui.settingsButton.hidden = false;
 
@@ -110,4 +117,10 @@ Dialogue.init(ui.dialogueText, ui.dialogueBox);
 ActivityLog.migrateLegacyPomodoroCount();
 Settings.load();
 Settings.apply();
-setInterval(() => Settings.apply(), BACKGROUND_CHECK_MS);
+showHomeTitle();
+
+// Si la app queda abierta, el fondo y la fecha se actualizan solos (por ejemplo, al pasar la medianoche)
+setInterval(() => {
+    Settings.apply();
+    if (!activeApp) showHomeTitle();
+}, CLOCK_CHECK_MS);

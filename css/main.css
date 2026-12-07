@@ -58,74 +58,103 @@ body {
 
 /* === CABECERA === */
 header {
-    display: flex;
-    align-items: center;
-    padding: 20px;
-    /* En la app instalada, deja espacio para el notch y la barra de estado del celular */
-    padding-top: calc(20px + env(safe-area-inset-top, 0px));
+    position: relative; /* Queda por encima del personaje */
     z-index: 10;
-}
-
-.menu-btn {
-    width: 45px;
-    height: 45px;
-    border: 2px solid #8e24aa;
-    background-color: rgba(255, 255, 255, 0.8);
-    border-radius: 5px;
     display: flex;
-    justify-content: center;
     align-items: center;
+    gap: 12px;
+    padding: 16px;
+    /* En la app instalada, deja espacio para el notch y la barra de estado del celular */
+    padding-top: calc(16px + env(safe-area-inset-top, 0px));
+}
+
+/* Botones redondos semitransparentes (⚙️ y ⬅) */
+.menu-btn {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
     font-family: inherit;
-    font-size: 24px;
-    color: #8e24aa;
+    font-size: 20px;
+    color: #310b3b;
+    background: rgba(255, 255, 255, 0.75);
+    border: none;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
     cursor: pointer;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.15s ease, background 0.15s ease;
 }
 
+.menu-btn:hover,
+.menu-btn:active {
+    background: #ffffff;
+    transform: scale(1.06);
+}
+
+/* Fecha (en el inicio) o nombre de la herramienta, en una "píldora" legible sobre cualquier fondo */
 .section-title {
-    margin-left: 20px;
-    color: #d81b60;
-    font-size: 22px;
+    min-width: 0;
+    padding: 8px 16px;
+    font-size: 16px;
     font-weight: bold;
-    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+    color: #310b3b;
+    background: rgba(255, 255, 255, 0.75);
+    border-radius: 999px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
-/* === ÁREA DEL PERSONAJE === */
+/* === ÁREA DE CONTENIDO === */
+/* Ocupa el espacio entre el encabezado y la caja de diálogo; ahí se abren las herramientas */
 .character-section {
     flex-grow: 1;
     min-height: 0; /* Permite que el panel de herramientas haga scroll */
-    display: flex;
-    justify-content: center;
-    align-items: flex-end;
     position: relative;
     z-index: 1;
 }
 
+/* === PERSONAJE === */
+/* Anclado al fondo de la pantalla y detrás de la caja de diálogo (como en las novelas visuales).
+   Su tamaño depende del alto de la pantalla, no del texto: no cambia cuando ella habla. */
 .character-sprite {
-    width: 280px;
-    height: 400px;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 80%;
+    max-height: 900px;
     background-image: url('../assets/Char/Eileen_Sprite_Template.png');
     background-size: contain;
     background-repeat: no-repeat;
     background-position: bottom center;
-    margin-bottom: -5px;
+    pointer-events: none;
 }
 
 /* === CAJA DE DIÁLOGO === */
 .dialogue-box {
-    /* Crece hacia arriba según el texto (por ejemplo, el resumen del día) */
-    min-height: 220px;
+    /* Su alto se ajusta al contenido (texto + botones) y crece hacia arriba si hace falta */
     max-height: 65%;
     width: 100%;
 
-    /* Caja predeterminada; la elegida en Ajustes la reemplaza (ver js/settings.js) */
-    background-image: url('../assets/Nature-themed Dialogue Boxes by ppppantsu/02 - Blooming.png');
-    background-size: cover;
-    background-position: bottom; /* Evita los píxeles transparentes de la imagen */
-    background-repeat: no-repeat;
+    /* Caja predeterminada; la elegida en Ajustes la reemplaza (ver js/settings.js).
+       Textura que se repite a tamaño fijo (nítida en cualquier pantalla)
+       sobre un color sólido del mismo tono. */
+    background-color: #ffc1d2;
+    background-image: url('../assets/dialogue-textures/blooming.png');
+    background-size: 200px 200px;
+    background-repeat: repeat;
+    background-position: top center;
 
     margin-top: auto; /* Empuja la caja hasta el borde inferior */
     padding: 25px;
+    padding-top: 30px; /* Un poco más arriba, para la placa con el nombre */
     /* Deja espacio para la barra de gestos del celular */
     padding-bottom: calc(25px + env(safe-area-inset-bottom, 0px));
     display: flex;
@@ -137,13 +166,30 @@ header {
     border-radius: 20px 20px 0 0;
 }
 
+/* Placa con el nombre del personaje, montada sobre el borde superior de la caja */
+.speaker-name {
+    position: absolute;
+    top: 0;
+    left: 22px;
+    transform: translateY(-55%);
+    padding: 4px 18px;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 0.03em;
+    color: #ffffff;
+    background: #d81b60;
+    border: 2px solid #ffffff;
+    border-radius: 999px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
 .dialogue-text {
     font-size: 18px;
     line-height: 1.5;
     margin-bottom: 15px;
-    flex: 1 1 auto;
-    min-height: 4.5em; /* Siempre hay espacio para al menos 3 líneas (3 × line-height 1.5) */
-    overflow-y: auto;  /* Si el mensaje es más largo, se puede desplazar */
+    flex: 0 1 auto;    /* Ocupa solo lo que mide el texto: los botones quedan justo debajo */
+    min-height: 3em;   /* Espacio mínimo de 2 líneas (2 × line-height 1.5) para que la caja no "salte" tanto */
+    overflow-y: auto;  /* Si el mensaje es más largo que el espacio disponible, se desplaza */
 
     color: #310b3b;
     font-weight: 600;
